@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Event Horizon - a simple event management web application.">
+  <title>Event Horizon | Event Management</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <a class="brand" href="#" aria-label="Event Horizon home">
+        <span class="brand-mark">EH</span>
+        <span><strong>Event Horizon</strong><small>Make every moment matter</small></span>
+      </a>
+      <span class="header-tag">EVENT MANAGEMENT</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">PLAN · ORGANIZE · CELEBRATE</p>
+        <h1>Every event starts<br>with a <span>great idea.</span></h1>
+        <p class="hero-text">Explore upcoming events or add your own event to the calendar.</p>
+      </div>
+      <div class="hero-icon" aria-hidden="true">✦</div>
+    </section>
+
+    <section class="events-section" aria-labelledby="events-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">WHAT'S HAPPENING</p>
+          <h2 id="events-heading">Events</h2>
+        </div>
+        <span id="event-count" class="count-badge">0 events</span>
+      </div>
+
+      <label class="search-box" for="search-input">
+        <span aria-hidden="true">⌕</span>
+        <input id="search-input" type="search" placeholder="Search by event name or date..." autocomplete="off">
+      </label>
+
+      <div id="event-list" class="event-grid" aria-live="polite"></div>
+      <p id="empty-message" class="empty-message" hidden>No events found. Try another search or add a new event.</p>
+    </section>
+
+    <section class="form-section" aria-labelledby="form-heading">
+      <div class="form-intro">
+        <p class="eyebrow">YOUR NEXT BIG THING</p>
+        <h2 id="form-heading">Add a new event</h2>
+        <p>Fill in the details below. All fields are required.</p>
+        <div class="form-decoration" aria-hidden="true">✧</div>
+      </div>
+
+      <form id="event-form" novalidate>
+        <div class="field">
+          <label for="event-name">Event Name</label>
+          <input type="text" id="event-name" placeholder="e.g. Annual Tech Conference" required>
+        </div>
+        <div class="field">
+          <label for="event-date">Event Date</label>
+          <input type="date" id="event-date" required>
+        </div>
+        <div class="field">
+          <label for="event-description">Event Description</label>
+          <textarea id="event-description" rows="4" placeholder="Write a short description..." required></textarea>
+        </div>
+        <p id="form-message" class="form-message" role="alert" aria-live="polite"></p>
+        <button class="button button-primary" type="submit">＋ Add Event</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Event Horizon</strong> · Designed by <span id="student-name">Your Name</span></p>
+    <p>© <span id="current-year"></span> Event Horizon. All rights reserved.</p>
+  </footer>
+</body>
+</html>
